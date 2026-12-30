@@ -1,9 +1,9 @@
 #include <Arduino.h>
 
 
-int xPin = 7;
-int yPin = 1;
-int buttonPin = 9;
+int xPin = 4; //7 s3
+int yPin = 2; //1 s3
+int buttonPin = 10;//9 s3
 
 int xVal;
 int yVal;

@@ -6,9 +6,9 @@
 #include <weather.h>
 #include "input.h"
 #include <EEPROM.h>
+#include "battery.h"
 
-const int RECV_PIN = 3;
-
+const int RECV_PIN = 21;//3 s3   4
 uint32_t code;
 
 void setup() {
@@ -18,8 +18,6 @@ void setup() {
   initDisplay();
   connectWiFi();
   initInput();
-
-  
 
   initIRsensor(RECV_PIN);
 
@@ -36,6 +34,11 @@ void loop(){
   // Serial.println(digitalRead(RECV_PIN));
 
 
+//   Serial.print("Battery Voltage: ");
+// Serial.println(battery.getVoltage());
+
+// Serial.print("Battery Percentage: ");
+// Serial.println(battery.getPercentage());
   // Serial.print("X: ");
   // Serial.println(getX());
   // Serial.print("Y: ");

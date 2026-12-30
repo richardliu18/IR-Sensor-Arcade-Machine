@@ -5,42 +5,60 @@
 
 Paddle debug;
 
+void debugUpdate() {
 
-
-void debugUpdate(){
- //Player input
-    display.setTextSize(1);
-    display.setCursor(10,10);
-
+    // Read joystick
+    int inputX = getX();
     int inputY = getY();
 
-    debug.y=32;
-    debug.x=64;
+    // Reset paddle position
+    debug.x = 64;
+    debug.y = 32;
 
-    if (inputY > downThreshold) {        // down
+    // Determine direction
+    String direction = "CENTER";
+
+    if (inputY > downThreshold) {
         debug.y += 10;
-        display.print("Y: ");
-        display.println(getY());
+        direction = "DOWN";
     }
-    if (inputY < upThreshold) {        // up
+    else if (inputY < upThreshold) {
         debug.y -= 10;
-        display.print("Y: ");
-        display.println(getY());
+        direction = "UP";
     }
 
-    int inputX = getX();
-
-    if (inputX > rightThreshold) {        // right
+    if (inputX > rightThreshold) {
         debug.x += 10;
-        display.print("X: ");
-        display.println(getX());
+        direction = "RIGHT";
     }
-    if (inputY < leftThreshold) {        // left
+    else if (inputX < leftThreshold) {
         debug.x -= 10;
-        display.print("X: ");
-        display.println(getX());
+        direction = "LEFT";
     }
 
-    display.fillCircle(debug.x, debug.y, 10, SSD1306_WHITE);
-}
+    // Display joystick values
+    display.setTextColor(SSD1306_WHITE);
+    display.setTextSize(1);
 
+    display.setCursor(0, 0);
+    display.print("JOYSTICK DEBUG");
+
+    display.setCursor(0, 13);
+    display.print("X: ");
+    display.println(inputX);
+
+    display.setCursor(0, 23);
+    display.print("Y: ");
+    display.println(inputY);
+
+    display.setCursor(0, 33);
+    display.print("DIR: ");
+    display.println(direction);
+
+    // Visual joystick indicator
+    display.drawRect(95, 12, 30, 30, SSD1306_WHITE);
+    display.drawLine(110, 12, 110, 42, SSD1306_WHITE);
+    display.drawLine(95, 27, 125, 27, SSD1306_WHITE);
+
+    display.fillCircle(debug.x, debug.y, 3, SSD1306_WHITE);
+}
